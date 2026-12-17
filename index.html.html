@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nexo Crédito Latina | Soluciones Financieras Internacionales</title>
+<meta name="description" content="Plataforma de origen de crédito con sede en Madrid. Conectamos personas y empresas con socios financieros regulados en España y América Latina.">
+
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          brand: {
+            blue: '#1e3a8a',
+            dark: '#0f172a',
+            orange: '#f97316',
+            light: '#f8fafc'
+          }
+        },
+        fontFamily: {
+          sans: ['Inter', 'sans-serif'],
+        }
+      }
+    }
+  }
+</script>
+
+<!-- Google Fonts: Inter -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Lucide Icons -->
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<style>
+  body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+  .glass { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); }
+  .gradient-text { background: linear-gradient(to right, #f97316, #ea580c); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  
+  /* Animations */
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  .animate-fade-in { animation: fadeIn 0.4s ease-out forwards; }
+  
+  /* Custom Range Slider */
+  input[type=range] { -webkit-appearance: none; width: 100%; background: transparent; }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; height: 20px; width: 20px; border-radius: 50%; background: #f97316; cursor: pointer; margin-top: -8px; box-shadow: 0 2px 6px rgba(249, 115, 22, 0.4); }
+  input[type=range]::-webkit-slider-runnable-track { width: 100%; height: 4px; cursor: pointer; background: #e2e8f0; border-radius: 2px; }
+  
+  /* Toast Notification */
+  #toast { visibility: hidden; min-width: 250px; background-color: #333; color: #fff; text-align: center; border-radius: 8px; padding: 16px; position: fixed; z-index: 100; left: 50%; bottom: 30px; transform: translateX(-50%); font-size: 14px; opacity: 0; transition: opacity 0.3s, bottom 0.3s; }
+  #toast.show { visibility: visible; opacity: 1; bottom: 50px; }
+  #toast.success { background-color: #10b981; }
+  #toast.error { background-color: #ef4444; }
+</style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+<!-- TOAST NOTIFICATION -->
+<div id="toast"></div>
+
+<!-- HEADER -->
+<header class="fixed w-full top-0 z-50 glass border-b border-slate-200 shadow-sm transition-all duration-300">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-16">
+      <!-- Logo -->
+      <div class="flex items-center gap-3 cursor-pointer" onclick="window.scrollTo(0,0)">
+        <div class="w-10 h-10 bg-brand-blue rounded-xl flex items-center justify-center text-white shadow-lg">
+          <i data-lucide="link" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <h1 class="text-xl font-bold text-brand-blue leading-tight tracking-tight">Nexo Crédito Latina</h1>
+          <p class="text-[10px] text-slate-500 uppercase tracking-widest font-semibold" data-i18n="header_subtitle">Conectando oportunidades</p>
+        </div>
+      </div>
+      
+      <!-- Desktop Nav -->
+      <div class="hidden md:flex items-center gap-8">
+        <nav class="flex gap-6 text-sm font-medium text-slate-600">
+          <a href="#simulador" class="hover:text-brand-orange transition-colors" data-i18n="nav_simulator">Simulador</a>
+          <a href="#creditos" class="hover:text-brand-orange transition-colors" data-i18n="nav_loans">Créditos</a>
+          <a href="#solicitar" class="hover:text-brand-orange transition-colors" data-i18n="nav_apply">Solicitar</a>
+          <a href="#dashboard" id="nav-dashboard" class="hidden text-brand-blue font-semibold hover:text-brand-orange transition-colors" data-i18n="nav_dashboard">Mi Panel</a>
+        </nav>
+        
+        <div class="flex items-center gap-3 border-l border-slate-200 pl-6">
+          <select id="langSelector" class="text-sm border border-slate-300 rounded-lg px-2 py-1.5 bg-white focus:outline-none focus:ring-2 focus:ring-brand-blue cursor-pointer hover:border-brand-blue transition">
+            <option value="es">🇪🇸 ES</option>
+            <option value="en">🇬🇧 EN</option>
+            <option value="pt">🇧🇷 PT</option>
+          </select>
+          
+          <button onclick="toggleAuth('login')" class="text-brand-blue font-semibold text-sm hover:text-brand-orange transition px-3 py-2" data-i18n="btn_login">Acceder</button>
+          <button onclick="toggleAuth('register')" class="bg-brand-blue hover:bg-blue-800 text-white px-5 py-2 rounded-lg text-sm font-semibold transition shadow-md hover:shadow-lg transform hover:-translate-y-0.5" data-i18n="btn_register">Abrir cuenta</button>
+        </div3>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button class="md:hidden text-slate-600" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 p-4 space-y-3 shadow-lg">
+    <a href="#simulador" class="block text-slate-600 font-medium py-2" data-i18n="nav_simulator">Simulador</a>
+    <a href="#creditos" class="block text-slate-600 font-medium py-2" data-i18n="nav_loans">Créditos</a>
+    <a href="#solicitar" class="block text-slate-600 font-medium py-2" data-i18n="nav_apply">Solicitar</a>
+    <a href="#dashboard" id="mobile-nav-dashboard" class="hidden block text-brand-blue font-bold py-2" data-i18n="nav_dashboard">Mi Panel</a>
+  </div>
+</header>
+
+<!-- HERO & SIMULATEUR -->
+<section id="simulador" class="pt-24 pb-16 lg:pt-32 lg:pb-24 bg-gradient-to-br from-brand-blue via-blue-900 to-slate-900 text-white px-4 relative overflow-hidden">
+  <!-- Decorative background elements -->
+  <div class="absolute top-0 right-0 w-96 h-96 bg-brand-orange opacity-10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+  
+  <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 lg:gap-16 items-center relative z-10">
+    <div class="animate-fade-in">
+      <div class="inline-flex items-center gap-2 bg-brand-orange/20 border border-brand-orange/30 text-brand-orange text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-wide mb-6">
+        <i data-lucide="clock" class="w-3 h-3"></i>
+        <span data-i18n="badge_trust">Respuesta en 4 areces en menos de 48 horas</span>
+      </div>
+      <h2 class="text-4xl lg:text-5xl font-bold mb-6 leading-tight" data-i18n="hero_title">
+        Soluciones financieras <span class="text-brand-orange">globales</span>, atención <span class="text-brand-orange">local</span>.
+      </h2>
+      <p class="text-blue-100 text-lg mb-8 leading-relaxed max-w-lg" data-i18n="hero_desc">
+        Plataforma con sede en Madrid. Conectamos tu necesidad financiera con nuestros socios bancarios regulados en España y América Latina, ofreciendo las mejores condiciones en múltiples divisas.
+      </p>
+      
+      <div class="flex flex-wrap gap-4 text-sm">
+        <div class="flex items-center gap-3 bg-white/10 backdrop-blur-md px-5 py-3 rounded-xl border border-white/10">
+          <i data-lucide="shield-check" class="w-5 h-5 text-brand-orange"></i> 
+          <span data-i18n="feat_security">Cifrado de nivel bancario</span>
+        </div>
+        <div class="flex items-center gap-3 bg-white/10 backdrop-blur-md px-5 py-3 rounded-xl border border-white/10">
+          <i data-lucide="banknote" class="w-5 h-5 text-brand-orange"></i> 
+          <span data-i18n="feat_multi_currency">Múltiples divisas</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Simulateur Card -->
+    <div class="bg-white text-slate-800 rounded-2xl shadow-2xl p-6 lg:p-8 border border-slate-100 animate-fade-in" style="animation-delay: 0.2s;">
+      <div class="flex items-center gap-2 mb-6">
+        <i data-lucide="calculator" class="w-6 h-6 text-brand-blue"></i>
+        <h3 class="text-2xl font-bold text-brand-blue" data-i18n="sim_title">Simula tu crédito</h3>
+      </div>
+      <p class="text-sm text-slate-500 mb-6" data-i18n="sim_desc">Selecciona tu divisa preferida para ver los montos.</p>
+
+      <div class="space-y-5">
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-1.5" data-i18n="lbl_region">Región de residencia</label>
+          <select id="region" class="w-full p-3 border border-slate-300 rounded-lg bg-slate-50 focus:ring-2 focus:ring-brand-blue focus:border-brand-blue transition text-sm">
+            <option value="latam">🌎 América Latina (Partner local)</option>
+            <option value="es">🇪🇸 España</option>
+            <option value="other">🌍 Resto del mundo</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1.5" data-i18n="lbl_currency">Divisa</label>
+            <select id="currency" class="w-full p-3 border border-slate-300 rounded-lg bg-slate-50 focus:ring-2 focus:ring-brand-blue transition text-sm">
+              <option value="USD">🇺🇸 USD</option>
+              <option value="EUR">🇪🇺 EUR</option>
+              <option value="MXN">🇲🇽 MXN</option>
+              <option value="PEN">🇵🇪 PEN</option>
+              <option value="COP">🇨🇴 COP</option>
+              <option value="CLP">🇨🇱 CLP</option>
+              <option value="ARS">🇦🇷 ARS</option>
+              <option value="BRL">🇧🇷 BRL</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1.5" data-i18n="sim_salary">Ingresos mensuales</label>
+            <input type="number" id="salarioSim" placeholder="Ej: 2000" class="w-full p-3 border border-slate-300 rounded-lg bg-slate-50 focus:ring-2 focus:ring-brand-blue transition text-sm">
+          </div>
+        </div>
+
+        <div>
+          <div class="flex justify-between items-center mb-1.5">
+            <label class="text-sm font-semibold text-slate-700" data-i18n="lbl_amount">Monto del préstamo</label>
+            <span id="montoDisplay" class="text-lg font-bold text-brand-blue">$5,000.00</span>
+          </div>
+          <input type="range" id="monto" min="500" max="50000" step="100" value="5000" class="w-full mb-2">
+          <div class="flex justify-between text-xs text-slate-500">
+            <span id="montoMin">$500</span>
+            <span id="montoMax">$50,000</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex justify-between items-center mb-1.5">
+            <label class="text-sm font-semibold text-slate-700" data-i18n="lbl_term">Plazo (meses)</label>
+            <span id="plazoDisplay" class="text-lg font-bold text-slate-800">24 meses</span>
+          </div>
+          <input type="range" id="plazo" min="6" max="60" step="6" value="24" class="w-full mb-2">
+          <div class="flex justify-between text-xs text-slate-500">
+            <span>6</span>
+            <span>60</span>
+          </div>
+        </div>
+
+        <!-- Jauge d'endettement -->
+        <div id="debtGaugeContainer" class="hidden bg-slate-50 p-3 rounded-lg border border-slate-200">
+          <div class="flex justify-between text-xs mb-1">
+            <span class="font-medium text-slate-600" data-i18n="gauge_debt_ratio">Taux d'endettement</span>
+            <span id="debtRatioText" class="font-bold">0%</span>
+          </div>
+          <div class="w-full bg-slate-200 rounded-full h-2.5">
+            <div id="debtRatioBar" class="bg-brand-blue h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+          <p id="debtWarning" class="text-xs text-red-500 mt-1.5 hidden flex items-center gap-1">
+            <i data-lucide="alert-triangle" class="w-3 h-3"></i>
+            <span data-i18n="gauge_warning">Supérieur à 35%. La aprobación podría ser limitada.</span>
+          </p>
+        </div>
+
+        <div class="bg-blue-50 border border-blue-100 rounded-xl p-5 space-y-3">
+          <div class="flex justify-between items-center">
+            <span class="text-slate-600 font-medium" data-i18n="res_monthly">Cuota mensual estimada:</span>
+            <span id="cuota" class="font-bold text-2xl text-brand-blue">$0.00</span>
+          </div>
+          <div class="border-t border-blue-200 pt-3 space-y-2 text-sm">
+            <div class="flex justify-between">
+              <span class="text-slate-600" data-i18n="res_rate">Tasa anual referencial (TAE/CAT):</span>
+              <span id="tasaDisplay" class="font-semibold text-slate-800">0%</span>
+            </div>
+            <div class="flex justify-between text-brand-orange font-medium">
+              <span data-i18n="res_amortization">Comisión de amortización / Seguro (2%):</span>
+              <span id="fraisAmortissement" class="font-semibold">$0.00</span>
+            </div>
+            <div class="flex justify-between border-t border-blue-200 pt-2 mt-2">
+              <span class="text-slate-800 font-bold" data-i18n="res_total_cost">Coste total del crédito:</span>
+              <span id="costoTotal" class="font-bold text-slate-900">$0.00</span>
+            </div>
+          </div>
+        </div>
+
+        <button onclick="scrollToForm()" class="w-full bg-brand-orange hover:bg-orange-600 text-white font-bold py-4 rounded-xl transition shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
+          <span data-i18n="btn_apply_sim">Solicitar este crédito</span>
+          <i data-lucide="arrow-right" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION TYPES DE PRÊTS (IMAGES RÉELLES) -->
+<section id="creditos" class="py-24 px-4 max-w-7xl mx-auto">
+  <div class="text-center mb-16">
+    <h3 class="text-3xl lg:text-4xl font-bold text-slate-900 mb-4" data-i18n="loans_title">Nuestras soluciones de financiamiento</h3>
+    <p class="text-slate-600 max-w-2xl mx-auto text-lg" data-i18n="loans_desc">Diseñadas para adaptarse a cada etapa de tu vida o negocio, con tasas competitivas y transparencia total.</p>
+  </div>
+  
+  <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+    <!-- Card 1 -->
+    <div class="group bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden hover:shadow-xl hover:border-brand-blue/30 transition-all duration-300">
+      <div class="h-48 overflow-hidden relative">
+        <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&q=80&auto=format&fit=crop" alt="Negocio" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+        <div class="absolute top-4 left-4 bg-white/90 backdrop-blur p-2 rounded-lg shadow-sm">
+          <i data-lucide="store" class="w-6 h-6 text-brand-blue"></i>
+        </div>
+      </div>
+      <div class="p-6">
+        <h4 class="font-bold text-xl mb-2 text-slate-900" data-i18n="loan_business">Crédito para abrir tu negocio</h4>
+        <p class="text-sm text-slate-600 mb-4" data-i18n="loan_business_desc">Capital de trabajo o inversión inicial para emprendedores y pymes.</p>
+        <button onclick="scrollToForm()" class="text-brand-blue font-semibold text-sm hover:text-brand-orange transition flex items-center gap-1 group-hover:gap-2 transition-all">
+          <span data-i18n="loan_more">Más información</span> <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="group bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden hover:shadow-xl hover:border-brand-blue/30 transition-all duration-300">
+      <div class="h-48 overflow-hidden relative">
+        <img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=600&q=80&auto=format&fit=crop" alt="Vehículo" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+        <div class="absolute top-4 left-4 bg-white/90 backdrop-blur p-2 rounded-lg shadow-sm">
+          <i data-lucide="car" class="w-6 h-6 text-brand-blue"></i>
+        </div>
+      </div>
+      <div class="p-6">
+        <h4 class="font-bold text-xl mb-2 text-slate-900" data-i18n="loan_auto">Crédito vehicular</h4>
+        <p class="text-sm text-slate-600 mb-4" data-i18n="loan_auto_desc">Financiamiento hasta el 80% del valor del vehículo, nuevo o usado.</p>
+        <button onclick="scrollToForm()" class="text-brand-blue font-semibold text-sm hover:text-brand-orange transition flex items-center gap-1 group-hover:gap-2 transition-all">
+          <span data-i18n="loan_more">Más información</span> <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="group bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden hover:shadow-xl hover:border-brand-blue/30 transition-all duration-300">
+      <div class="h-48 overflow-hidden relative">
+        <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=600&q=80&auto=format&fit=crop" alt="Hipotecario" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+        <div class="absolute top-4 left-4 bg-white/90 backdrop-blur p-2 rounded-lg shadow-sm">
+          <i data-lucide="home" class="w-6 h-6 text-brand-blue"></i>
+        </div>
+      </div>
+      <div class="p-6">
+        <h4 class="font-bold text-xl mb-2 text-slate-900" data-i18n="loan_mortgage">Crédito hipotecario</h4>
+        <p class="text-sm text-slate-600 mb-4" data-i18n="loan_mortgage_desc">Plazos extendidos y tasas preferenciales para la compra de tu vivienda.</p>
+        <button onclick="scrollToForm()" class="text-brand-blue font-semibold text-sm hover:text-brand-orange transition flex items-center gap-1 group-hover:gap-2 transition-all">
+          <span data-i18n="loan_more">Más información</span> <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="group bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden hover:shadow-xl hover:border-brand-blue/30 transition-all duration-300">
+      <div class="h-48 overflow-hidden relative">
+        <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=600&q=80&auto=format&fit=crop" alt="Educativo" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+        <div class="absolute top-4 left-4 bg-white/90 backdrop-blur p-2 rounded-lg shadow-sm">
+          <i data-lucide="graduation-cap" class="w-6 h-6 text-brand-blue"></i>
+        </div>
+      </div>
+      <div class="p-6">
+        <h4 class="font-bold text-xl mb-2 text-slate-900" data-i18n="loan_student">Crédito educativo</h4>
+        <p class="text-sm text-slate-600 mb-4" data-i18n="loan_student_desc">Invierte en tu futuro. Periodos de gracia disponibles durante tus estudios.</p>
+        <button onclick="scrollToForm()" class="text-brand-blue font-semibold text-sm hover:text-brand-orange transition flex items-center gap-1 group-hover:gap-2 transition-all">
+          <span data-i18n="loan_more">Más información</span> <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Card 5 -->
+    <div class="group bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden hover:shadow-xl hover:border-brand-blue/30 transition-all duration-300">
+      <div class="h-48 overflow-hidden relative">
+        <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=600&q=80&auto=format&fit=crop" alt="Seguros" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+        <div class="absolute top-4 left-4 bg-white/90 backdrop-blur p-2 rounded-lg shadow-sm">
+          <i data-lucide="shield" class="w-6 h-6 text-brand-blue"></i>
+        </div>
+      </div>
+      <div class="p-6">
+        <h4 class="font-bold text-xl mb-2 text-slate-900" data-i18n="loan_insurance">Financiamiento de seguros</h4>
+        <p class="text-sm text-slate-600 mb-4" data-i18n="loan_insurance_desc">Paga tus primas de seguro anuales en cómodas cuotas mensuales.</p>
+        <button onclick="scrollToForm()" class="text-brand-blue font-semibold text-sm hover:text-brand-orange transition flex items-center gap-1 group-hover:gap-2 transition-all">
+          <span data-i18n="loan_more">Más información</span> <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Card 6 -->
+    <div class="group bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden hover:shadow-xl hover:border-brand-blue/30 transition-all duration-300">
+      <div class="h-48 overflow-hidden relative">
+        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&q=80&auto=format&fit=crop" alt="Inversión" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+        <div class="absolute top-4 left-4 bg-white/90 backdrop-blur p-2 rounded-lg shadow-sm">
+          <i data-lucide="trending-up" class="w-6 h-6 text-brand-blue"></i>
+        </div>
+      </div>
+      <div class="p-6">
+        <h4 class="font-bold text-xl mb-2 text-slate-900" data-i18n="loan_investment">Crédito para proyectos de inversión</h4>
+        <p class="text-sm text-slate-600 mb-4" data-i18n="loan_investment_desc">Expande tus operaciones o adquiere activos productivos.</p>
+        <button onclick="scrollToForm()" class="text-brand-blue font-semibold text-sm hover:text-brand-orange transition flex items-center gap-1 group-hover:gap-2 transition-all">
+          <span data-i18n="loan_more">Más información</span> <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Card 7 -->
+    <div class="group bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden hover:shadow-xl hover:border-brand-blue/30 transition-all duration-300 md:col-span-2 lg:col-span-1">
+      <div class="h-48 overflow-hidden relative">
+        <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=600&q=80&auto=format&fit=crop" alt="Deudas" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+        <div class="absolute top-4 left-4 bg-white/90 backdrop-blur p-2 rounded-lg shadow-sm">
+          <i data-lucide="refresh-cw" class="w-6 h-6 text-brand-orange"></i>
+        </div>
+      </div>
+      <div class="p-6">
+        <h4 class="font-bold text-xl mb-2 text-slate-900" data-i18n="loan_debt">Consolidación de deudas</h4>
+        <p class="text-sm text-slate-600 mb-4" data-i18n="loan_debt_desc">Unifica tus pagos en una sola cuota mensual con menor tasa de interés.</p>
+        <button onclick="scrollToForm()" class="text-brand-blue font-semibold text-sm hover:text-brand-orange transition flex items-center gap-1 group-hover:gap-2 transition-all">
+          <span data-i18n="loan_more">Más información</span> <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION FORMULAIRE DE DEMANDE -->
+<section id="solicitar" class="bg-slate-100 py-24 px-4">
+  <div class="max-w-3xl mx-auto bg-white rounded-2xl shadow-xl overflow-hidden border border-slate-200">
+    <div class="bg-brand-blue p-6 text-center">
+      <h3 class="text-2xl font-bold text-white flex items-center justify-center gap-2">
+        <i data-lucide="file-text" class="w-6 h-6"></i>
+        <span data-i18n="form_title">Solicitud de Crédito</span>
+      </h3>
+      <p class="text-blue-200 text-sm mt-2" data-i18n="form_desc">Completa el formulario. Un asesor de Nexo Crédito Latina te contactará en menos de 48 horas.</p>
+    </div>
+    
+    <form id="creditForm" class="p-6 lg:p-8 space-y-6">
+      <!-- Section 1: Datos Básicos -->
+      <div class="grid md:grid-cols-2 gap-6">
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-1.5" data-i18n="form_name">Nombre completo</label>
+          <input type="text" name="nombre" required class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-blue focus:border-brand-blue outline-none transition bg-slate-50">
+          <p class="text-xs text-red-500 mt-1 hidden field-error" data-i18n="error_required">Este campo es obligatorio</p>
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-1.5" data-i18n="form_email">Correo electrónico</label>
+          <input type="email" name="email" required class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-blue focus:border-brand-blue outline-none transition bg-slate-50">
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-1.5" data-i18n="form_phone">Teléfono (con código de país)</label>
+          <input type="tel" name="telefono" placeholder="+34 o +52..." required class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-blue outline-none transition bg-slate-50">
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-1.5" data-i18n="form_country">País de residencia</label>
+          <select name="pais" required class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-blue outline-none bg-slate-50">
+            <option value="">Seleccionar...</option>
+            <option value="ES">España</option>
+            <option value="MX">México</option>
+            <option value="PE">Perú</option>
+            <option value="CO">Colombia</option>
+            <option value="CL">Chile</option>
+            <option value="AR">Argentina</option>
+            <option value="BR">Brasil</option>
+            <option value="OTHER">Otro</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Section 2: Datos del Préstamo -->
+      <div class="border-t border-slate-200 pt-6">
+        <h4 class="text-md font-bold text-brand-blue mb-4 flex items-center gap-2">
+          <i data-lucide="briefcase" class="w-5 h-5"></i>
+          <span data-i18n="form_section_financial">Informaciones financieras y personales</span>
+        </h4>
+        <div class="grid md:grid-cols-2 gap-6">
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1.5" data-i18n="form_loan_type">Tipo de crédito</label>
+            <select name="tipo_credito" required class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-blue outline-none bg-slate-50">
+              <option value="negocio">Apertura de negocio / Pyme</option>
+              <option value="vehiculo">Vehicular</option>
+              <option value="hipotecario">Hipotecario (Casa)</option>
+              <option value="educativo">Educativo</option>
+              <option value="seguro">Financiamiento de seguros</option>
+              <option value="inversion">Proyecto de inversión</option>
+              <option value="deudas">Consolidación de deudas</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1.5" data-i18n="form_amount">Monto solicitado</label>
+            <div class="flex gap-2">
+              <input type="number" name="monto_solicitado" min="500" required class="flex-1 p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-blue outline-none transition bg-slate-50">
+              <select name="divisa" class="w-28 p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-blue outline-none bg-slate-50 text-sm font-medium">
+                <option value="USD">USD</option>
+                <option value="EUR">EUR</option>
+                <option value="MXN">MXN</option>
+                <option value="PEN">PEN</option>
+                <option value="COP">COP</option>
+                <option value="CLP">CLP</option>
+                <option value="ARS">ARS</option>
+                <option value="BRL">BRL</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1.5" data-i18n="form_job">Profesión / Empleo actual</label>
+            <input type="text" name="profesion" required class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-blue outline-none transition bg-slate-50">
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1.5" data-i18n="form_salary">Ingresos mensuales netos</label>
+            <input type="number" name="salario" required class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-blue outline-none transition bg-slate-50">
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1.5" data-i18n="form_bank">Nombre de su banco</label>
+            <input type="text" name="banco" required class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-blue outline-none transition bg-slate-50">
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1.5" data-i18n="form_payout">Modo de desembolso del préstamo</label>
+            <select name="modo_pago" required class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-blue outline-none bg-slate-50">
+              <option value="sepa" data-i18n="payout_sepa">🏦 Transferencia bancaria (SEPA / SPEI / PIX)</option>
+              <option value="debito" data-i18n="payout_debito">💳 Tarjeta de débito</option>
+              <option value="western" data-i18n="payout_western">🌍 Western Union</option>
+              <option value="moneygram" data-i18n="payout_moneygram">🌍 MoneyGram</option>
+              <option value="wise" data-i18n="payout_wise">💸 Wise Transfer</option>
+              <option value="paypal" data-i18n="payout_paypal">🅿️ PayPal</option>
+              <option value="mobile" data-i18n="payout_mobile">📱 Dinero móvil (Mobile Money)</option>
+              <option value="efectivo" data-i18n="payout_efectivo">💵 Efectivo en agencia</option>
+            </select>
+          </div>
+          <div class="md:col-span-2">
+            <label class="block text-sm font-semibold text-slate-700 mb-1.5" data-i18n="form_address">Dirección completa de residencia</label>
+            <input type="text" name="direccion" required class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-blue outline-none transition bg-slate-50">
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1.5" data-i18n="form_id">Número de documento de identidad (Pasaporte, DNI, Cédula...)</label>
+            <input type="text" name="numero_id" required class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-blue outline-none transition bg-slate-50">
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1.5" data-i18n="form_criminal">¿Antecedentes penales?</label>
+            <select name="antecedentes" required class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-blue outline-none bg-slate-50">
+              <option value="no" data-i18n="criminal_no">No, ninguno</option>
+              <option value="si" data-i18n="criminal_si">Sí</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-sm font-semibold text-slate-700 mb-1.5" data-i18n="form_message">Comentarios adicionales (opcional)</label>
+        <textarea name="mensaje" rows="3" class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-blue outline-none transition bg-slate-50"></textarea>
+      </div>
+
+      <div class="flex items-start gap-3 bg-blue-50 p-4 rounded-lg border border-blue-100">
+        <input type="checkbox" id="privacy" required class="mt-1 w-4 h-4 text-brand-blue border-slate-300 rounded focus:ring-brand-blue">
+        <label for="privacy" class="text-xs text-slate-600 leading-relaxed" data-i18n="form_privacy">
+          Acepto la <a href="#" class="text-brand-blue underline font-semibold">Política de Privacidad</a> y autorizo el tratamiento de mis datos para la evaluación crediticia con los partners regulados de Nexo Crédito Latina.
+        </label>
+      </div>
+
+      <button type="submit" id="submitBtn" class="w-full bg-brand-blue hover:bg-blue-800 text-white font-bold py-4 rounded-xl transition shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 text-lg flex items-center justify-center gap-2">
+        <span data-i18n="form_submit">Enviar solicitud de evaluación</span>
+        <i data-lucide="send" class="w-5 h-5"></i>
+      </button>
+      <p class="text-center text-xs text-slate-500 mt-2 flex items-center justify-center gap-1" data-i18n="form_security">
+        <i data-lucide="lock" class="w-3 h-3"></i> Tus datos están protegidos con cifrado SSL de 256 bits.
+      </p>
+    </form>
+
+    <!-- MESSAGE DE SUCCÈS PERSONNALISÉ -->
+    <div id="successMessage" class="hidden p-8 lg:p-12 text-center animate-fade-in">
+      <div class="w-20 h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-4xl mx-auto mb-6 shadow-sm">
+        <i data-lucide="check-circle" class="w-10 h-10"></i>
+      </div>
+      <h3 class="text-2xl font-bold text-brand-blue mb-3" data-i18n="success_title">¡Solicitud enviada con éxito!</h3>
+      <p class="text-slate-600 mb-8 max-w-md mx-auto" data-i18n="success_desc">Gracias por confiar en Nexo Crédito Latina. Un correo electrónico de confirmación ha sido enviado a tu dirección. Un asesor revisará tu perfil y te contactará en menos de 48 horas.</p>
+      <button onclick="resetForm()" class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold py-3 px-8 rounded-lg transition flex items-center gap-2 mx-auto">
+        <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+        <span data-i18n="success_reset">Enviar otra solicitud</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION DASHBOARD (Caché par défaut) -->
+<section id="dashboard" class="hidden py-24 px-4 bg-slate-50 min-h-screen">
+  <div class="max-w-6xl mx-auto">
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
+      <div>
+        <h2 class="text-3xl font-bold text-slate-900 flex items-center gap-3">
+          <i data-lucide="layout-dashboard" class="w-8 h-8 text-brand-blue"></i>
+          <span data-i18n="dash_title">Panel de Control</span>
+        </h2>
+        <p class="text-slate-500 mt-1" data-i18n="dash_subtitle">Bienvenido, <span id="dashUserName" class="font-semibold text-slate-800">María González</span></p>
+      </div>
+      <button onclick="logout()" class="text-red-500 hover:text-red-700 font-medium text-sm flex items-center gap-1 px-4 py-2 border border-red-200 rounded-lg hover:bg-red-50 transition">
+        <i data-lucide="log-out" class="w-4 h-4"></i> <span data-i18n="btn_logout">Cerrar sesión</span>
+      </button>
+    </div>
+
+    <div class="grid lg:grid-cols-3 gap-8">
+      <!-- Colonne Gauche : Statut & Compte -->
+      <div class="lg:col-span-2 space-y-8">
+        <!-- Timeline Statut -->
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+          <h3 class="text-lg font-bold text-slate-900 mb-6 flex items-center gap-2">
+            <i data-lucide="activity" class="w-5 h-5 text-brand-orange"></i>
+            <span data-i18n="dash_status_title">Estado de tu solicitud</span>
+          </h3>
+          <div class="relative">
+            <div class="absolute left-4 top-0 bottom-0 w-0.5 bg-slate-200"></div>
+            <div class="space-y-8 relative">
+              <!-- Step 1 -->
+              <div class="flex gap-4">
+                <div class="w-8 h-8 rounded-full bg-green-500 flex items-center justify-center text-white z-10 ring-4 ring-white">
+                  <i data-lucide="check" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <p class="font-semibold text-slate-900" data-i18n="step_1">Solicitud recibida</p>
+                  <p class="text-sm text-slate-500">15 Oct 2023, 10:30 AM</p>
+                </div>
+              </div>
+              <!-- Step 2 (Active) -->
+              <div class="flex gap-4">
+                <div class="w-8 h-8 rounded-full bg-brand-blue flex items-center justify-center text-white z-10 ring-4 ring-white animate-pulse">
+                  <i data-lucide="search" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <p class="font-semibold text-brand-blue" data-i18n="step_2">En evaluación</p>
+                  <p class="text-sm text-slate-500" data-i18n="step_2_desc">Nuestro equipo está revisando tu documentación.</p>
+                </div>
+              </div>
+              <!-- Step 3 -->
+              <div class="flex gap-4 opacity-50">
+                <div class="w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center text-slate-500 z-10 ring-4 ring-white">
+                  <span class="text-xs font-bold">3</span>
+                </div>
+                <div>
+                  <p class="font-semibold text-slate-700" data-i18n="step_3">Aprobado / Rechazado</p>
+                </div>
+              </div>
+              <!-- Step 4 -->
+              <div class="flex gap-4 opacity-50">
+                <div class="w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center text-slate-500 z-10 ring-4 ring-white">
+                  <span class="text-xs font-bold">4</span>
+                </div>
+                <div>
+                  <p class="font-semibold text-slate-700" data-i18n="step_4">Firma del contrato</p>
+                </div>
+              </div>
+              <!-- Step 5 -->
+              <div class="flex gap-4 opacity-50">
+                <div class="w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center text-slate-500 z-10 ring-4 ring-white">
+                  <span class="text-xs font-bold">5</span>
+                </div>
+                <div>
+                  <p class="font-semibold text-slate-700" data-i18n="step_5">Desembolso</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Historique des transactions -->
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 overflow-x-auto">
+          <h3 class="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+            <i data-lucide="history" class="w-5 h-5 text-brand-blue"></i>
+            <span data-i18n="dash_history_title">Historial de transacciones</span>
+          </h3>
+          <table class="w-full text-sm text-left">
+            <thead class="text-xs text-slate-500 uppercase bg-slate-50 border-b border-slate-200">
+              <tr>
+                <th class="px-4 py-3" data-i18n="th_date">Fecha</th>
+                <th class="px-4 py-3" data-i18n="th_desc">Descripción</th>
+                <th class="px-4 py-3" data-i18n="th_amount">Monto</th>
+                <th class="px-4 py-3" data-i18n="th_status">Estado</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr class="hover:bg-slate-50 transition">
+                <td class="px-4 py-3 text-slate-600">15 Oct 2023</td>
+                <td class="px-4 py-3 font-medium text-slate-900" data-i18n="trans_1_desc">Solicitud de Crédito Pyme</td>
+                <td class="px-4 py-3 font-semibold text-brand-blue">€5,000.00</td>
+                <td class="px-4 py-3"><span class="bg-yellow-100 text-yellow-700 px-2 py-1 rounded-full text-xs font-semibold" data-i18n="status_pending">En espera</span></td>
+              </tr>
+              <tr class="hover:bg-slate-50 transition">
+                <td class="px-4 py-3 text-slate-600">10 Sep 2023</td>
+                <td class="px-4 py-3 font-medium text-slate-900" data-i18n="trans_2_desc">Evaluación de perfil</td>
+                <td class="px-4 py-3 font-semibold text-slate-400">-</td>
+                <td class="px-4 py-3"><span class="bg-green-100 text-green-700 px-2 py-1 rounded-full text-xs font-semibold" data-i18n="status_completed">Completado</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Colonne Droite : Résumé & Actions -->
+      <div class="space-y-6">
+        <!-- Compte à rebours 48h -->
+        <div class="bg-brand-blue text-white p-6 rounded-2xl shadow-lg relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-32 h-32 bg-brand-orange opacity-20 rounded-full blur-2xl -translate-y-1/2 translate-x-1/2"></div>
+          <h4 class="text-sm font-medium text-blue-200 mb-2 flex items-center gap-2">
+            <i data-lucide="clock" class="w-4 h-4"></i>
+            <span data-i18n="dash_countdown_title">Respuesta estimada en</span>
+          </h4>
+          <div class="text-4xl font-bold font-mono tracking-wider" id="countdownTimer">47:59:59</div>
+          <p class="text-xs text-blue-200 mt-3" data-i18n="dash_countdown_desc">Un asesor revisará tu caso antes de que el contador llegue a cero.</p>
+        </div>
+
+        <!-- Résumé du compte -->
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+          <h4 class="text-sm font-semibold text-slate-500 uppercase tracking-wider mb-4" data-i18n="dash_account_title">Resumen de la cuenta</h4>
+          <div class="space-y-4">
+            <div class="flex justify-between items-center">
+              <span class="text-slate-600 text-sm" data-i18n="dash_balance">Saldo disponible</span>
+              <span class="text-2xl font-bold text-slate-900">€0.00</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-slate-600 text-sm" data-i18n="dash_currency">Divisa principal</span>
+              <span class="font-semibold text-slate-900">EUR (€)</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-slate-600 text-sm" data-i18n="dash_iban">IBAN / CLABE (Demo)</span>
+              <span class="font-mono text-sm text-slate-700">ES91 2100 **** **** 1234</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-slate-600 text-sm" data-i18n="dash_opened">Fecha de apertura</span>
+              <span class="font-semibold text-slate-900">15 Oct 2023</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Boutons d'action -->
+        <div class="space-y-3">
+          <button class="w-full bg-white border border-slate-300 text-slate-700 font-semibold py-3 rounded-xl hover:bg-slate-50 transition flex items-center justify-center gap-2">
+            <i data-lucide="file-down" class="w-4 h-4"></i>
+            <span data-i18n="dash_btn_contract">Descargar contrato</span>
+          </button>
+          <button onclick="scrollToForm()" class="w-full bg-brand-orange text-white font-semibold py-3 rounded-xl hover:bg-orange-600 transition shadow-md flex items-center justify-center gap-2">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            <span data-i18n="dash_btn_contact">Contactar asesor</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODAL AUTH -->
+<div id="authModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[100] hidden flex items-center justify-center p-4 transition-opacity duration-300">
+  <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden relative animate-fade-in">
+    <button onclick="toggleAuth('close')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-800 transition p-1 rounded-full hover:bg-slate-100">
+      <i data-lucide="x" class="w-6 h-6"></i>
+    </button>
+    
+    <div class="flex border-b border-slate-200">
+      <button onclick="switchAuthTab('login')" id="tab-login" class="flex-1 py-4 text-center font-semibold text-brand-blue border-b-2 border-brand-blue bg-blue-50 transition" data-i18n="btn_login">Acceder</button>
+      <button onclick="switchAuthTab('register')" id="tab-register" class="flex-1 py-4 text-center font-semibold text-slate-500 hover:text-brand-blue transition" data-i18n="btn_register">Crear cuenta</button>
+    </div>
+    
+    <div class="p-8">
+      <!-- Login Form -->
+      <div id="form-login" class="space-y-4">
+        <h3 class="text-xl font-bold text-slate-900 mb-2" data-i18n="login_welcome">Bienvenido a Nexo Crédito Latina</h3>
+        <p class="text-sm text-slate-500 mb-4" data-i18n="login_desc">Accede a tu panel de control para seguir el estado de tu solicitud.</p>
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1" data-i18n="form_email">Correo electrónico</label>
+          <input type="email" id="loginEmail" placeholder="maria@ejemplo.com" class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-blue outline-none transition">
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1" data-i18n="login_password">Contraseña</label>
+          <input type="password" placeholder="••••••••" class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-blue outline-none transition">
+        </div>
+        <div class="flex justify-between text-sm">
+          <label class="flex items-center gap-2 text-slate-600 cursor-pointer">
+            <input type="checkbox" class="rounded text-brand-blue focus:ring-brand-blue"> <span data-i18n="login_remember">Recordarme</span>
+          </label>
+          <a href="#" class="text-brand-blue hover:underline font-medium" data-i18n="login_forgot">¿Olvidaste tu contraseña?</a>
+        </div>
+        <button onclick="simulateLogin()" class="w-full bg-brand-blue hover:bg-blue-800 text-white font-bold py-3 rounded-lg transition shadow-md flex items-center justify-center gap-2">
+          <span data-i18n="btn_login">Iniciar sesión</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Register Form -->
+      <div id="form-register" class="space-y-4 hidden">
+        <h3 class="text-xl font-bold text-slate-900 mb-2" data-i18n="register_title">Abre tu cuenta digital</h3>
+        <p class="text-sm text-slate-500 mb-4" data-i18n="register_desc">Únete a Nexo Crédito Latina y accede a créditos globales.</p>
+        <input type="text" placeholder="Nombre completo" class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-blue outline-none transition">
+        <input type="email" placeholder="Correo electrónico" class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-blue outline-none transition">
+        <input type="password" placeholder="Crear contraseña" class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-blue outline-none transition">
+        <select class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-blue outline-none bg-white">
+          <option>País de residencia...</option>
+          <option>España</option>
+          <option>México</option>
+          <option>Perú</option>
+          <option>Colombia</option>
+          <option>Chile</option>
+          <option>Argentina</option>
+          <option>Brasil</option>
+        </select>
+        <button class="w-full bg-brand-orange hover:bg-orange-600 text-white font-bold py-3 rounded-lg transition shadow-md" data-i18n="register_btn">Crear cuenta gratis</button>
+        <p class="text-xs text-slate-500 text-center mt-2" data-i18n="register_terms">Al registrarte, aceptas nuestros Términos y Condiciones.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="bg-slate-900 text-slate-400 py-16 px-4 text-sm border-t border-slate-800">
+  <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-10 mb-12">
+    <div class="md:col-span-1">
+      <div class="flex items-center gap-2 mb-4">
+        <div class="w-8 h-8 bg-brand-blue rounded-lg flex items-center justify-center text-white font-bold shadow-lg">
+          <i data-lucide="link" class="w-5 h-5"></i>
+        </div>
+        <span class="text-white font-bold text-lg">Nexo Crédito Latina</span>
+      </div>
+      <p class="mb-6 leading-relaxed text-slate-400" data-i18n="footer_desc">Plataforma de origen de crédito con sede en Madrid. Conectamos a personas y empresas con socios financieros locales regulados en América Latina y Europa.</p>
+      <div class="flex gap-3">
+        <div class="w-10 h-6 bg-slate-700 rounded flex items-center justify-center text-[10px] text-white font-bold tracking-wider">SSL</div>
+        <div class="w-10 h-6 bg-slate-700 rounded flex items-center justify-center text-[10px] text-white font-bold tracking-wider">GDPR</div>
+      </div>
+    </div>
+    
+    <div>
+      <h5 class="text-white font-bold mb-4" data-i18n="footer_products">Productos</h5>
+      <ul class="space-y-3">
+        <li><a href="#creditos" class="hover:text-brand-orange transition flex items-center gap-2"><i data-lucide="chevron-right" class="w-3 h-3"></i> Crédito Pyme</a></li>
+        <li><a href="#creditos" class="hover:text-brand-orange transition flex items-center gap-2"><i data-lucide="chevron-right" class="w-3 h-3"></i> Crédito Hipotecario</a></li>
+        <li><a href="#creditos" class="hover:text-brand-orange transition flex items-center gap-2"><i data-lucide="chevron-right" class="w-3 h-3"></i> Consolidación de Deudas</a></li>
+      </ul>
+    </div>
+    
+    <div>
+      <h5 class="text-white font-bold mb-4" data-i18n="footer_legal">Legal y Transparencia</h5>
+      <ul class="space-y-3">
+        <li><a href="#" class="hover:text-brand-orange transition flex items-center gap-2"><i data-lucide="chevron-right" class="w-3 h-3"></i> Términos y Condiciones</a></li>
+        <li><a href="#" class="hover:text-brand-orange transition flex items-center gap-2"><i data-lucide="chevron-right" class="w-3 h-3"></i> Política de Privacidad</a></li>
+        <li><a href="#" class="hover:text-brand-orange transition flex items-center gap-2"><i data-lucide="chevron-right" class="w-3 h-3"></i> Transparencia de Tasas</a></li>
+      </ul>
+    </div>
+    
+    <div>
+      <h5 class="text-white font-bold mb-4" data-i18n="footer_contact">Contacto</h5>
+      <div class="space-y-4">
+        <p class="flex items-start gap-3">
+          <i data-lucide="map-pin" class="w-4 h-4 mt-0.5 text-brand-orange"></i>
+          <span>Calle de la Innovación, 28001 Madrid, España</span>
+        </p>
+        <p class="flex items-center gap-3">
+          <i data-lucide="mail" class="w-4 h-4 text-brand-orange"></i>
+          <a href="mailto:contact@nexocreditolatina.com" class="hover:text-white transition font-semibold">contact@nexocreditolatina.com</a>
+        </p>
+        <div class="space-y-2 pt-2 border-t border-slate-800">
+          <p class="flex items-center gap-3">
+            <i data-lucide="message-circle" class="w-4 h-4 text-green-500"></i>
+            <strong>WhatsApp:</strong> <a href="https://wa.me/51962362333" target="_blank" class="text-green-400 hover:underline font-semibold">+51 962 362 333</a>
+          </p>
+          <p class="flex items-center gap-3">
+            <i data-lucide="shield" class="w-4 h-4 text-blue-400"></i>
+            <strong>Signal:</strong> <a href="https://signal.me/#p/+32495335106" target="_blank" class="text-blue-400 hover:underline font-semibold">+32 495 33 51 06</a>
+          </p>
+          <p class="flex items-center gap-3">
+            <i data-lucide="phone" class="w-4 h-4 text-slate-400"></i>
+            <strong>Appel & SMS:</strong> <a href="tel:+33757754048" class="hover:text-white transition font-semibold">+33 757 75 40 48</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="max-w-7xl mx-auto border-t border-slate-800 pt-8">
+    <p class="mb-4 font-semibold text-slate-300 text-xs uppercase tracking-wider" data-i18n="footer_reg_title">Aviso Regulatorio Importante:</p>
+    <p class="text-xs leading-relaxed mb-3 text-slate-500">
+      <strong>Nexo Crédito Latina S.L.</strong> actúa como plataforma tecnológica de intermediación y origen de crédito, con domicilio social en Madrid, España. Los productos de financiamiento son otorgados, desembolsados y administrados exclusivamente por nuestras entidades financieras asociadas, las cuales están debidamente reguladas y supervisadas por las autoridades locales competentes (ej. Banco de España, SBS en Perú, CNBV en México, CMF en Chile, Superfinanciera en Colombia).
+    </p>
+    <p class="text-xs leading-relaxed text-slate-500 mb-6">
+      Las tasas de interés y costos mostrados en el simulador son referenciales. El monto final desembolsado, las cuotas y la moneda de pago se ajustarán a la normativa de usura vigente y a la divisa seleccionada por el solicitante (USD, EUR, MXN, PEN, COP, CLP, ARS, BRL). La aprobación del crédito está sujeta a evaluación de riesgo.
+    </p>
+    <p class="text-center text-slate-600 text-xs">
+      © 2026 Nexo Crédito Latina S.L. <span data-i18n="footer_rights">Todos los derechos reservados.</span> 
+      <a href="https://nexocreditolatina.com" class="text-slate-500 hover:text-brand-orange transition ml-1">nexocreditolatina.com</a>
+    </p>
+  </div>
+</footer>
+
+<!-- JAVASCRIPT LOGIC -->
+<script>
+// ==========================================
+// 1. CONSTANTES & CONFIGURATION
+// ==========================================
+// Clé API pour le service d'analyse de risque "Agnes" (Placeholder sécurisé)
+// TODO: Remplacer par la clé réelle via une variable d'environnement en production.
+// Ne jamais commiter la clé en clair dans un repo public.
+const AGNES_API_KEY = 'VOTRE_CLE_API_AGNES_ICI'; 
+
+const currencies = {
+  USD: { symbol: "$", name: "Dólar estadounidense", locale: "en-US", rate: 1.0, min: 500, max: 50000 },
+  EUR: { symbol: "€", name: "Euro", locale: "es-ES", rate: 0.92, min: 450, max: 46000 },
+  MXN: { symbol: "$", name: "Peso mexicano", locale: "es-MX", rate: 17.15, min: 8500, max: 857500 },
+  PEN: { symbol: "S/", name: "Sol peruano", locale: "es-PE", rate: 3.72, min: 1860, max: 186000 },
+  COP: { symbol: "$", name: "Peso colombiano", locale: "es-CO", rate: 3950, min: 1975000, max: 197500000 },
+  CLP: { symbol: "$", name: "Peso chileno", locale: "es-CL", rate: 920, min: 460000, max: 46000000 },
+  ARS: { symbol: "$", name: "Peso argentino", locale: "es-AR", rate: 980, min: 490000, max: 49000000 },
+  BRL: { symbol: "R$", name: "Real brasileño", locale: "pt-BR", rate: 5.05, min: 2525, max: 252500 }
+};
+
+const configSimulador = {
+  latam: { tasa: 0.26, nombre: "Partner Latam" }, 
+  es: { tasa: 0.16, nombre: "Partner España" },   
+  other: { tasa: 0.20, nombre: "Partner Global" } 
+};
+
+// ==========================================
+// 2. DICTIONNAIRE I18N (ES / EN / PT)
+// ==========================================
+const translations = {
+  es: {
+    header_subtitle: "Conectando oportunidades",
+    nav_simulator: "Simulador", nav_loans: "Créditos", nav_apply: "Solicitar", nav_dashboard: "Mi Panel",
+    btn_login: "Acceder", btn_register: "Abrir cuenta", btn_logout: "Cerrar sesión",
+    badge_trust: "Respuesta en menos de 48 horas",
+    hero_title: "Soluciones financieras <span class='text-brand-orange'>globales</span>, atención <span class='text-brand-orange'>local</span>.",
+    hero_desc: "Plataforma con sede en Madrid. Conectamos tu necesidad financiera con nuestros socios bancarios regulados en España y América Latina, ofreciendo las mejores condiciones en múltiples divisas.",
+    feat_security: "Cifrado de nivel bancario", feat_multi_currency: "Múltiples divisas",
+    sim_title: "Simula tu crédito", sim_desc: "Selecciona tu divisa preferida para ver los montos.",
+    sim_salary: "Ingresos mensuales",
+    lbl_region: "Región de residencia", lbl_currency: "Divisa", lbl_amount: "Monto del préstamo", lbl_term: "Plazo (meses)",
+    res_monthly: "Cuota mensual estimada:", res_rate: "Tasa anual referencial (TAE/CAT):", 
+    res_amortization: "Comisión de amortización / Seguro (2%):", res_total_cost: "Coste total del crédito:",
+    gauge_debt_ratio: "Tasa de endeudamiento", gauge_warning: "Superior al 35%. La aprobación podría ser limitada.",
+    btn_apply_sim: "Solicitar este crédito",
+    loans_title: "Nuestras soluciones de financiamiento", loans_desc: "Diseñadas para adaptarse a cada etapa de tu vida o negocio, con tasas competitivas y transparencia total.",
+    loan_business: "Crédito para abrir tu negocio", loan_business_desc: "Capital de trabajo o inversión inicial para emprendedores y pymes.",
+    loan_auto: "Crédito vehicular", loan_auto_desc: "Financiamiento hasta el 80% del valor del vehículo, nuevo o usado.",
+    loan_mortgage: "Crédito hipotecario", loan_mortgage_desc: "Plazos extendidos y tasas preferenciales para la compra de tu vivienda.",
+    loan_student: "Crédito educativo", loan_student_desc: "Invierte en tu futuro. Periodos de gracia disponibles durante tus estudios.",
+    loan_insurance: "Financiamiento de seguros", loan_insurance_desc: "Paga tus primas de seguro anuales en cómodas cuotas mensuales.",
+    loan_investment: "Crédito para proyectos de inversión", loan_investment_desc: "Expande tus operaciones o adquiere activos productivos.",
+    loan_debt: "Consolidación de deudas", loan_debt_desc: "Unifica tus pagos en una sola cuota mensual con menor tasa de interés.",
+    loan_more: "Más información",
+    form_title: "Solicitud de Crédito", form_desc: "Completa el formulario. Un asesor de Nexo Crédito Latina te contactará en menos de 48 horas.",
+    form_name: "Nombre completo", form_email: "Correo electrónico", form_phone: "Teléfono (con código de país)",
+    form_country: "País de residencia", form_loan_type: "Tipo de crédito", form_amount: "Monto solicitado",
+    form_section_financial: "Informaciones financieras y personales",
+    form_job: "Profesión / Empleo actual", form_salary: "Ingresos mensuales netos", form_bank: "Nombre de su banco",
+    form_payout: "Modo de desembolso del préstamo", form_address: "Dirección completa de residencia",
+    form_id: "Número de documento de identidad (Pasaporte, DNI, Cédula...)", form_criminal: "¿Antecedentes penales?",
+    payout_sepa: "🏦 Transferencia bancaria (SEPA / SPEI / PIX)", payout_debito: "💳 Tarjeta de débito",
+    payout_western: "🌍 Western Union", payout_moneygram: "🌍 MoneyGram", payout_wise: "💸 Wise Transfer",
+    payout_paypal: "🅿️ PayPal", payout_mobile: "📱 Dinero móvil (Mobile Money)", payout_efectivo: "💵 Efectivo en agencia",
+    criminal_no: "No, ninguno", criminal_si: "Sí",
+    form_message: "Comentarios adicionales (opcional)", form_privacy: "Acepto la Política de Privacidad y autorizo el tratamiento de mis datos para la evaluación crediticia con los partners regulados de Nexo Crédito Latina.",
+    form_submit: "Enviar solicitud de evaluación", form_security: "Tus datos están protegidos con cifrado SSL de 256 bits.",
+    success_title: "¡Solicitud enviada con éxito!", success_desc: "Gracias por confiar en Nexo Crédito Latina. Un correo electrónico de confirmación ha sido enviado a tu dirección. Un asesor revisará tu perfil y te contactará en menos de 48 horas.",
+    success_reset: "Enviar otra solicitud",
+    dash_title: "Panel de Control", dash_subtitle: "Bienvenido,", dash_status_title: "Estado de tu solicitud",
+    step_1: "Solicitud recibida", step_2: "En evaluación", step_2_desc: "Nuestro equipo está revisando tu documentación.",
+    step_3: "Aprobado / Rechazado", step_4: "Firma del contrato", step_5: "Desembolso",
+    dash_history_title: "Historial de transacciones", th_date: "Fecha", th_desc: "Descripción", th_amount: "Monto", th_status: "Estado",
+    trans_1_desc: "Solicitud de Crédito Pyme", trans_2_desc: "Evaluación de perfil", status_pending: "En espera", status_completed: "Completado",
+    dash_countdown_title: "Respuesta estimada en", dash_countdown_desc: "Un asesor revisará tu caso antes de que el contador llegue a cero.",
+    dash_account_title: "Resumen de la cuenta", dash_balance: "Saldo disponible", dash_currency: "Divisa principal",
+    dash_iban: "IBAN / CLABE (Demo)", dash_opened: "Fecha de apertura",
+    dash_btn_contract: "Descargar contrato", dash_btn_contact: "Contactar asesor",
+    login_welcome: "Bienvenido a Nexo Crédito Latina", login_desc: "Accede a tu panel de control para seguir el estado de tu solicitud.",
+    login_password: "Contraseña", login_remember: "Recordarme", login_forgot: "¿Olvidaste tu contraseña?",
+    register_title: "Abre tu cuenta digital", register_desc: "Únete a Nexo Crédito Latina y accede a créditos globales.",
+    register_btn: "Crear cuenta gratis", register_terms: "Al registrarte, aceptas nuestros Términos y Condiciones.",
+    footer_desc: "Plataforma de origen de crédito con sede en Madrid. Conectamos a personas y empresas con socios financieros locales regulados.",
+    footer_products: "Productos", footer_legal: "Legal y Transparencia", footer_contact: "Contacto",
+    footer_reg_title: "Aviso Regulatorio Importante:", footer_rights: "Todos los derechos reservados.",
+    error_required: "Este campo es obligatorio"
+  },
+  en: {
+    header_subtitle: "Connecting opportunities",
+    nav_simulator: "Simulator", nav_loans: "Loans", nav_apply: "Apply", nav_dashboard: "My Dashboard",
+    btn_login: "Log in", btn_register: "Open account", btn_logout: "Log out",
+    badge_trust: "Response in under 48 hours",
+    hero_title: "<span class='text-brand-orange'>Global</span> financial solutions, <span class='text-brand-orange'>local</span> support.",
+    hero_desc: "Headquartered in Madrid. We connect your financial needs with our regulated banking partners in Spain and Latin America, offering the best conditions in multiple currencies.",
+    feat_security: "Bank-grade encryption", feat_multi_currency: "Multiple currencies",
+    sim_title: "Simulate your loan", sim_desc: "Select your preferred currency to view amounts.",
+    sim_salary: "Monthly income",
+    lbl_region: "Region of residence", lbl_currency: "Currency", lbl_amount: "Loan amount", lbl_term: "Term (months)",
+    res_monthly: "Estimated monthly payment:", res_rate: "Referential annual rate (APR):", 
+    res_amortization: "Amortization / Insurance fee (2%):", res_total_cost: "Total cost of credit:",
+    gauge_debt_ratio: "Debt-to-income ratio", gauge_warning: "Over 35%. Approval may be limited.",
+    btn_apply_sim: "Apply for this loan",
+    loans_title: "Our financing solutions", loans_desc: "Designed to adapt to every stage of your life or business, with competitive rates and total transparency.",
+    loan_business: "Business Startup Loan", loan_business_desc: "Working capital or initial investment for entrepreneurs and SMEs.",
+    loan_auto: "Auto Loan", loan_auto_desc: "Financing up to 80% of the vehicle's value, new or used.",
+    loan_mortgage: "Mortgage Loan", loan_mortgage_desc: "Extended terms and preferential rates for purchasing your home.",
+    loan_student: "Student Loan", loan_student_desc: "Invest in your future. Grace periods available during your studies.",
+    loan_insurance: "Insurance Premium Financing", loan_insurance_desc: "Pay your annual insurance premiums in comfortable monthly installments.",
+    loan_investment: "Investment Project Loan", loan_investment_desc: "Expand your operations or acquire productive assets.",
+    loan_debt: "Debt Consolidation", loan_debt_desc: "Unify your payments into a single monthly installment with a lower interest rate.",
+    loan_more: "Learn more",
+    form_title: "Loan Application", form_desc: "Fill out the form. A Nexo Crédito Latina advisor will contact you within 48 hours.",
+    form_name: "Full name", form_email: "Email address", form_phone: "Phone (with country code)",
+    form_country: "Country of residence", form_loan_type: "Loan type", form_amount: "Requested amount",
+    form_section_financial: "Financial and personal information",
+    form_job: "Current profession / Job", form_salary: "Monthly net income", form_bank: "Name of your bank",
+    form_payout: "Preferred loan payout method", form_address: "Full residential address",
+    form_id: "ID number (Passport, ID card...)", form_criminal: "Criminal record?",
+    payout_sepa: "🏦 Bank Transfer (SEPA / SPEI / PIX)", payout_debito: "💳 Debit Card",
+    payout_western: "🌍 Western Union", payout_moneygram: "🌍 MoneyGram", payout_wise: "💸 Wise Transfer",
+    payout_paypal: "🅿️ PayPal", payout_mobile: "📱 Mobile Money", payout_efectivo: "💵 Cash in agency",
+    criminal_no: "No, none", criminal_si: "Yes",
+    form_message: "Additional comments (optional)", form_privacy: "I accept the Privacy Policy and authorize the processing of my data for credit assessment with Nexo Crédito Latina's regulated partners.",
+    form_submit: "Submit application for evaluation", form_security: "Your data is protected with 256-bit SSL encryption.",
+    success_title: "Application sent successfully!", success_desc: "Thank you for trusting Nexo Crédito Latina. A confirmation email has been sent to your address. An advisor will review your profile and contact you within 48 hours.",
+    success_reset: "Submit another application",
+    dash_title: "Dashboard", dash_subtitle: "Welcome,", dash_status_title: "Application Status",
+    step_1: "Application received", step_2: "Under review", step_2_desc: "Our team is reviewing your documentation.",
+    step_3: "Approved / Rejected", step_4: "Contract signing", step_5: "Disbursement",
+    dash_history_title: "Transaction History", th_date: "Date", th_desc: "Description", th_amount: "Amount", th_status: "Status",
+    trans_1_desc: "SME Loan Application", trans_2_desc: "Profile Evaluation", status_pending: "Pending", status_completed: "Completed",
+    dash_countdown_title: "Estimated response in", dash_countdown_desc: "An advisor will review your case before the timer reaches zero.",
+    dash_account_title: "Account Summary", dash_balance: "Available balance", dash_currency: "Main currency",
+    dash_iban: "IBAN / CLABE (Demo)", dash_opened: "Opening date",
+    dash_btn_contract: "Download contract", dash_btn_contact: "Contact advisor",
+    login_welcome: "Welcome to Nexo Crédito Latina", login_desc: "Access your dashboard to track your application status.",
+    login_password: "Password", login_remember: "Remember me", login_forgot: "Forgot your password?",
+    register_title: "Open your digital account", register_desc: "Join Nexo Crédito Latina and access global loans.",
+    register_btn: "Create free account", register_terms: "By registering, you accept our Terms and Conditions.",
+    footer_desc: "Credit origination platform headquartered in Madrid. Connecting individuals and businesses with regulated local financial partners.",
+    footer_products: "Products", footer_legal: "Legal & Transparency", footer_contact: "Contact",
+    footer_reg_title: "Important Regulatory Notice:", footer_rights: "All rights reserved.",
+    error_required: "This field is required"
+  },
+  pt: {
+    header_subtitle: "Conectando oportunidades",
+    nav_simulator: "Simulador", nav_loans: "Empréstimos", nav_apply: "Solicitar", nav_dashboard: "Meu Painel",
+    btn_login: "Acessar", btn_register: "Abrir conta", btn_logout: "Sair",
+    badge_trust: "Resposta em menos de 48 horas",
+    hero_title: "Soluções financeiras <span class='text-brand-orange'>globais</span>, atendimento <span class='text-brand-orange'>local</span>.",
+    hero_desc: "Sediada em Madrid. Conectamos sua necessidade financeira com nossos parceiros bancários regulados na Espanha e América Latina, oferecendo as melhores condições em múltiplas moedas.",
+    feat_security: "Criptografia de nível bancário", feat_multi_currency: "Múltiplas moedas",
+    sim_title: "Simule seu crédito", sim_desc: "Selecione sua moeda preferida para ver os valores.",
+    sim_salary: "Renda mensal",
+    lbl_region: "Região de residência", lbl_currency: "Moeda", lbl_amount: "Valor do empréstimo", lbl_term: "Prazo (meses)",
+    res_monthly: "Parcela mensal estimada:", res_rate: "Taxa anual referencial (CET):", 
+    res_amortization: "Taxa de amortização / Seguro (2%):", res_total_cost: "Custo total do crédito:",
+    gauge_debt_ratio: "Taxa de endividamento", gauge_warning: "Superior a 35%. A aprovação pode ser limitada.",
+    btn_apply_sim: "Solicitar este crédito",
+    loans_title: "Nossas soluções de financiamento", loans_desc: "Projetadas para se adaptar a cada etapa da sua vida ou negócio, com taxas competitivas e transparência total.",
+    loan_business: "Crédito para abrir seu negócio", loan_business_desc: "Capital de giro ou investimento inicial para empreendedores e PMEs.",
+    loan_auto: "Financiamento de veículo", loan_auto_desc: "Financiamento de até 80% do valor do veículo, novo ou usado.",
+    loan_mortgage: "Financiamento imobiliário", loan_mortgage_desc: "Prazos estendidos e taxas preferenciais para a compra da sua casa.",
+    loan_student: "Crédito educacional", loan_student_desc: "Invista no seu futuro. Períodos de carência disponíveis durante seus estudos.",
+    loan_insurance: "Financiamento de seguros", loan_insurance_desc: "Pague seus prêmios de seguro anuais em cómodas parcelas mensais.",
+    loan_investment: "Crédito para projetos de investimento", loan_investment_desc: "Expanda suas operações ou adquira ativos produtivos.",
+    loan_debt: "Consolidação de dívidas", loan_debt_desc: "Unifique seus pagamentos em uma única parcela mensal com taxa de juros menor.",
+    loan_more: "Mais informações",
+    form_title: "Solicitação de Crédito", form_desc: "Preencha o formulário. Um consultor da Nexo Crédito Latina entrará em contato em até 48 horas.",
+    form_name: "Nome completo", form_email: "E-mail", form_phone: "Telefone (com código do país)",
+    form_country: "País de residência", form_loan_type: "Tipo de crédito", form_amount: "Valor solicitado",
+    form_section_financial: "Informações financeiras e pessoais",
+    form_job: "Profissão / Emprego atual", form_salary: "Renda mensal líquida", form_bank: "Nome do seu banco",
+    form_payout: "Método de pagamento do empréstimo preferido", form_address: "Endereço residencial completo",
+    form_id: "Número do documento de identidade (Passaporte, RG...)", form_criminal: "Antecedentes criminais?",
+    payout_sepa: "🏦 Transferência bancária (SEPA / SPEI / PIX)", payout_debito: "💳 Cartão de débito",
+    payout_western: "🌍 Western Union", payout_moneygram: "🌍 MoneyGram", payout_wise: "💸 Wise Transfer",
+    payout_paypal: "🅿️ PayPal", payout_mobile: "📱 Dinheiro móvel (Mobile Money)", payout_efectivo: "💵 Dinheiro na agência",
+    criminal_no: "Não, nenhum", criminal_si: "Sim",
+    form_message: "Comentários adicionais (opcional)", form_privacy: "Aceito a Política de Privacidade e autorizo o tratamento dos meus dados para avaliação de crédito com os parceiros regulados da Nexo Crédito Latina.",
+    form_submit: "Enviar solicitação de avaliação", form_security: "Seus dados estão protegidos com criptografia SSL de 256 bits.",
+    success_title: "Solicitação enviada com sucesso!", success_desc: "Obrigado por confiar na Nexo Crédito Latina. Um e-mail de confirmação foi enviado para o seu endereço. Um consultor analisará seu perfil e entrará em contato em até 48 horas.",
+    success_reset: "Enviar outra solicitação",
+    dash_title: "Painel de Controle", dash_subtitle: "Bem-vindo,", dash_status_title: "Status da solicitação",
+    step_1: "Solicitação recebida", step_2: "Em avaliação", step_2_desc: "Nossa equipe está revisando sua documentação.",
+    step_3: "Aprovado / Rejeitado", step_4: "Assinatura do contrato", step_5: "Desembolso",
+    dash_history_title: "Histórico de transações", th_date: "Data", th_desc: "Descrição", th_amount: "Valor", th_status: "Status",
+    trans_1_desc: "Solicitação de Crédito PME", trans_2_desc: "Avaliação de perfil", status_pending: "Pendente", status_completed: "Concluído",
+    dash_countdown_title: "Resposta estimada em", dash_countdown_desc: "Um consultor analisará seu caso antes que o contador chegue a zero.",
+    dash_account_title: "Resumo da conta", dash_balance: "Saldo disponível", dash_currency: "Moeda principal",
+    dash_iban: "IBAN / CLABE (Demo)", dash_opened: "Data de abertura",
+    dash_btn_contract: "Baixar contrato", dash_btn_contact: "Contatar consultor",
+    login_welcome: "Bem-vindo à Nexo Crédito Latina", login_desc: "Acesse seu painel para acompanhar o status da sua solicitação.",
+    login_password: "Senha", login_remember: "Lembrar-me", login_forgot: "Esqueceu sua senha?",
+    register_title: "Abra sua conta digital", register_desc: "Junte-se à Nexo Crédito Latina e acesse créditos globais.",
+    register_btn: "Criar conta grátis", register_terms: "Ao se registrar, você aceita nossos Termos e Condições.",
+    footer_desc: "Plataforma de originação de crédito com sede em Madrid. Conectamos pessoas e empresas a parceiros financeiros locais regulados.",
+    footer_products: "Produtos", footer_legal: "Jurídico e Transparência", footer_contact: "Contato",
+    footer_reg_title: "Aviso Regulatório Importante:", footer_rights: "Todos os direitos reservados.",
+    error_required: "Este campo é obrigatório"
+  }
+};
+
+// ==========================================
+// 3. ÉTAT GLOBAL & UTILITAIRES
+// ==========================================
+const $ = id => document.getElementById(id);
+let currentLang = localStorage.getItem('nexo_lang') || 'es';
+let isLoggedIn = false;
+let countdownInterval;
+
+// ==========================================
+// 4. FONCTIONS I18N
+// ==========================================
+function updateLanguage(lang) {
+  currentLang = lang;
+  localStorage.setItem('nexo_lang', lang);
+  $('langSelector').value = lang;
+  
+  // Met à jour tous les éléments avec data-i18n
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (translations[lang][key]) {
+      if (key === 'hero_title') {
+        el.innerHTML = translations[lang][key];
+      } else {
+        el.textContent = translations[lang][key];
+      }
+    }
+  });
+  
+  // Met à jour les options du select de paiement (qui ont des emojis)
+  const payoutSelect = document.querySelector('select[name="modo_pago"]');
+  if (payoutSelect) {
+    Array.from(payoutSelect.options).forEach(opt => {
+      const key = opt.getAttribute('data-i18n');
+      if (key && translations[lang][key]) {
+        opt.textContent = translations[lang][key];
+      }
+    });
+  }
+  
+  const criminalSelect = document.querySelector('select[name="antecedentes"]');
+  if (criminalSelect) {
+    Array.from(criminalSelect.options).forEach(opt => {
+      const key = opt.getAttribute('data-i18n');
+      if (key && translations[lang][key]) {
+        opt.textContent = translations[lang][key];
+      }
+    });
+  }
+
+  lucide.createIcons();
+  actualizarSimulador();
+}
+
+// ==========================================
+// 5. LOGIQUE DU SIMULATEUR & JAUGE
+// ==========================================
+function formatCurrency(amount, currencyCode) {
+  const c = currencies[currencyCode];
+  return new Intl.NumberFormat(c.locale, { 
+    style: 'currency', currency: currencyCode, minimumFractionDigits: 2, maximumFractionDigits: 2 
+  }).format(amount);
+}
+
+function actualizarSimulador() {
+  const region = $('region').value;
+  const currencyCode = $('currency').value;
+  const c = currencies[currencyCode];
+  const montoUSD = Number($('monto').value);
+  const plazo = Number($('plazo').value);
+  const salario = Number($('salarioSim').value) || 0;
+  
+  const montoLocal = montoUSD * c.rate;
+  const i = configSimulador[region].tasa / 12;
+  const cuotaLocal = (montoLocal * i * Math.pow(1 + i, plazo)) / (Math.pow(1 + i, plazo) - 1);
+  const totalLocal = cuotaLocal * plazo;
+  const fraisAmortissement = montoLocal * 0.02;
+  const costoCreditoLocal = (totalLocal - montoLocal) + fraisAmortissement;
+
+  $('monto').min = c.min;
+  $('monto').max = c.max;
+  $('monto').step = Math.round(c.max / 100);
+  
+  $('montoDisplay').textContent = formatCurrency(montoLocal, currencyCode);
+  $('montoMin').textContent = formatCurrency(c.min, currencyCode);
+  $('montoMax').textContent = formatCurrency(c.max, currencyCode);
+  $('plazoDisplay').textContent = plazo + (currentLang === 'en' ? ' months' : ' meses');
+  $('cuota').textContent = formatCurrency(cuotaLocal, currencyCode);
+  $('tasaDisplay').textContent = (configSimulador[region].tasa * 100).toFixed(1) + "%";
+  $('fraisAmortissement').textContent = formatCurrency(fraisAmortissement, currencyCode);
+  $('costoTotal').textContent = formatCurrency(costoCreditoLocal, currencyCode);
+
+  // Jauge d'endettement
+  if (salario > 0) {
+    $('debtGaugeContainer').classList.remove('hidden');
+    const debtRatio = (cuotaLocal / (salario * c.rate)) * 100;
+    const ratioText = debtRatio.toFixed(1) + "%";
+    $('debtRatioText').textContent = ratioText;
+    
+    const bar = $('debtRatioBar');
+    bar.style.width = Math.min(debtRatio, 100) + "%";
+    
+    if (debtRatio > 35) {
+      bar.classList.remove('bg-brand-blue', 'bg-green-500');
+      bar.classList.add('bg-red-500');
+      $('debtWarning').classList.remove('hidden');
+      $('debtRatioText').classList.add('text-red-500');
+    } else if (debtRatio > 25) {
+      bar.classList.remove('bg-brand-blue', 'bg-red-500');
+      bar.classList.add('bg-yellow-500');
+      $('debtWarning').classList.add('hidden');
+      $('debtRatioText').classList.remove('text-red-500');
+    } else {
+      bar.classList.remove('bg-red-500', 'bg-yellow-500');
+      bar.classList.add('bg-green-500');
+      $('debtWarning').classList.add('hidden');
+      $('debtRatioText').classList.remove('text-red-500');
+    }
+  } else {
+    $('debtGaugeContainer').classList.add('hidden');
+  }
+}
+
+// ==========================================
+// 6. GESTION DU FORMULAIRE & TOAST
+// ==========================================
+function showToast(message, type = 'success') {
+  const toast = $('toast');
+  toast.textContent = message;
+  toast.className = `show ${type}`;
+  setTimeout(() => { toast.className = toast.className.replace('show', ''); }, 4000);
+}
+
+function scrollToForm() {
+  $('solicitar').scrollIntoView({ behavior: 'smooth' });
+}
+
+if ($('creditForm')) {
+  $('creditForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    // Validation basique
+    const btn = $('submitBtn');
+    const originalText = btn.innerHTML;
+    btn.innerHTML = `<i data-lucide="loader-2" class="w-5 h-5 animate-spin"></i> <span>Enviando...</span>`;
+    btn.disabled = true;
+    lucide.createIcons();
+
+    const formData = new FormData($('creditForm'));
+
+    try {
+      // TODO: Appel à l'API Agnes pour le scoring avant l'envoi (si implémenté)
+      // const agnesScore = await fetch('https://api.agnes-scoring.com/v1/check', {
+      //   headers: { 'Authorization': `Bearer ${AGNES_API_KEY}` },
+      //   body: JSON.stringify({ id: formData.get('numero_id'), country: formData.get('pais') })
+      // });
+
+      const response = await fetch("https://formspree.io/f/xyejpwny", {
+        method: "POST",
+        body: formData,
+        headers: { 'Accept': 'application/json' }
+      });
+
+      if (response.ok) {
+        $('creditForm').classList.add('hidden');
+        $('successMessage').classList.remove('hidden');
+        $('creditForm').reset();
+        showToast("Solicitud enviada correctamente", "success");
+      } else {
+        throw new Error("Error en el servidor");
+      }
+    } catch (error) {
+      showToast("Hubo un error al enviar. Intente de nuevo o use WhatsApp.", "error");
+    } finally {
+      btn.innerHTML = originalText;
+      btn.disabled = false;
+      lucide.createIcons();
+    }
+  });
+}
+
+function resetForm() {
+  $('successMessage').classList.add('hidden');
+  $('creditForm').classList.remove('hidden');
+}
+
+// ==========================================
+// 7. GESTION DU DASHBOARD & AUTH
+// ==========================================
+function toggleAuth(action) {
+  const modal = $('authModal');
+  if (action === 'close') {
+    modal.classList.add('hidden');
+  } else {
+    modal.classList.remove('hidden');
+    switchAuthTab(action);
+  }
+}
+
+function switchAuthTab(tab) {
+  const loginForm = $('form-login');
+  const registerForm = $('form-register');
+  const tabLogin = $('tab-login');
+  const tabRegister = $('tab-register');
+
+  if (tab === 'login') {
+    loginForm.classList.remove('hidden');
+    registerForm.classList.add('hidden');
+    tabLogin.classList.add('text-brand-blue', 'border-b-2', 'border-brand-blue', 'bg-blue-50');
+    tabLogin.classList.remove('text-slate-500');
+    tabRegister.classList.remove('text-brand-blue', 'border-b-2', 'border-brand-blue', 'bg-blue-50');
+    tabRegister.classList.add('text-slate-500');
+  } else {
+    loginForm.classList.add('hidden');
+    registerForm.classList.remove('hidden');
+    tabRegister.classList.add('text-brand-blue', 'border-b-2', 'border-brand-blue', 'bg-blue-50');
+    tabRegister.classList.remove('text-slate-500');
+    tabLogin.classList.remove('text-brand-blue', 'border-b-2', 'border-brand-blue', 'bg-blue-50');
+    tabLogin.classList.add('text-slate-500');
+  }
+}
+
+function simulateLogin() {
+  const email = $('loginEmail').value;
+  if (!email || !email.includes('@')) {
+    showToast("Por favor, ingrese un correo válido", "error");
+    return;
+  }
+  
+  // Simulation de connexion réussie
+  isLoggedIn = true;
+  toggleAuth('close');
+  
+  // Afficher le dashboard
+  $('dashboard').classList.remove('hidden');
+  $('nav-dashboard').classList.remove('hidden');
+  $('mobile-nav-dashboard').classList.remove('hidden');
+  
+  // Mettre à jour le nom si on a un email (simulation)
+  const name = email.split('@')[0];
+  $('dashUserName').textContent = name.charAt(0).toUpperCase() + name.slice(1);
+  
+  // Démarrer le compte à rebours
+  startCountdown();
+  
+  // Scroll vers le dashboard
+  $('dashboard').scrollIntoView({ behavior: 'smooth' });
+  showToast("Sesión iniciada correctamente", "success");
+}
+
+function logout() {
+  isLoggedIn = false;
+  $('dashboard').classList.add('hidden');
+  $('nav-dashboard').classList.add('hidden');
+  $('mobile-nav-dashboard').classList.add('hidden');
+  clearInterval(countdownInterval);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  showToast("Sesión cerrada", "success");
+}
+
+function startCountdown() {
+  // Compte à rebours de 48h (172800 secondes)
+  let timeLeft = 47 * 3600 + 59 * 60 + 59; 
+  
+  clearInterval(countdownInterval);
+  countdownInterval = setInterval(() => {
+    if (timeLeft <= 0) {
+      clearInterval(countdownInterval);
+      $('countdownTimer').textContent = "00:00:00";
+      return;
+    }
+    timeLeft--;
+    const h = Math.floor(timeLeft / 3600).toString().padStart(2, '0');
+    const m = Math.floor((timeLeft % 3600) / 60).toString().padStart(2, '0');
+    const s = (timeLeft % 60).toString().padStart(2, '0');
+    $('countdownTimer').textContent = `${h}:${m}:${s}`;
+  }, 1000);
+}
+
+// ==========================================
+// 8. INITIALISATION
+// ==========================================
+document.addEventListener('DOMContentLoaded', () => {
+  updateLanguage(currentLang);
+  lucide.createIcons();
+  
+  // Event Listeners
+  $('langSelector').addEventListener('change', (e) => updateLanguage(e.target.value));
+  ['region', 'currency', 'monto', 'plazo', 'salarioSim'].forEach(id => {
+    if ($(id)) $(id).addEventListener('input', actualizarSimulador);
+  });
+});
+</script>
+</body>
+</html>
